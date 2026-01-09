@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h3>Presensi Siswa</h3>
+  <div class="menu">
+    <span id="userEmail"></span>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <!-- WELCOME -->
+  <section>
+    <h2 id="welcome"></h2>
+    <p id="statusHariIni"></p>
+  </section>
+
+  <!-- BUTTON PRESENSI -->
+  <section style="margin:20px 0;">
+    <button id="btnMasuk" onclick="presensiMasuk()">Presensi Masuk</button>
+    <button id="btnPulang" onclick="presensiPulang()">Presensi Pulang</button>
+  </section>
+
+  <!-- RIWAYAT -->
+  <section>
+    <h3>Riwayat Presensi</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Tanggal</th>
+          <th>Masuk</th>
+          <th>Pulang</th>
+        </tr>
+      </thead>
+      <tbody id="riwayat"></tbody>
+    </table>
+  </section>
+
+</div>
+
+<script src="user.js"></script>
+</body>
+</html>

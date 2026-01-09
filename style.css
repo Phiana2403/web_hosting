@@ -1,0 +1,206 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f7ff;
+}
+
+/* ================= LOADING ================= */
+#loading {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* WAJIB */
+}
+
+.logo {
+  font-size: 72px;
+  margin-bottom: 20px;
+}
+
+.dots span {
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 0 4px;
+  animation: bounce 1.4s infinite;
+}
+
+.dots span:nth-child(2) { animation-delay: .2s; }
+.dots span:nth-child(3) { animation-delay: .4s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+/* ================= GLOBAL HIDDEN ================= */
+.hidden {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* ================= LOGIN ================= */
+#login {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: visible;
+}
+
+.card {
+  width: 340px;
+  background: white;
+  padding: 32px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.15);
+  text-align: center;
+}
+
+.card h1 {
+  color: #2563eb;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.card select,
+.card input {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.card input:focus,
+.card select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.card button {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: #1e40af;
+}
+
+/* ================= PASSWORD TOGGLE ================= */
+.password-box {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.password-box input {
+  width: 100%;
+  padding: 11px 42px 11px 11px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: #666;
+  transition: fill 0.2s;
+}
+
+.toggle:hover svg {
+  fill: #2563eb;
+}
+
+/* ================= DASHBOARD ================= */
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th,
+table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+
+table th {
+  background: #2563eb;
+  color: white;
+}
+
+.logout {
+  margin-top: 20px;
+  background: crimson;
+}
+
+/* ===== NAVBAR ADMIN ===== */
+.navbar {
+  background: #2563eb;
+  color: white;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .menu button {
+  margin-left: 8px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: white;
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.navbar .menu button:hover {
+  background: #e0e7ff;
+}
+
+.navbar .logout {
+  background: crimson;
+  color: white;
+}

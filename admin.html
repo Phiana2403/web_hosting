@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h3>Admin</h3>
+  <div class="menu">
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('perUser')">Presensi User</button>
+    <button onclick="showPage('rekap')">Rekap Absensi</button>
+    <button onclick="showPage('users')">Kelola User</button>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container">
+
+  <section id="dashboard">
+    <h2>Dashboard</h2>
+    <p>Selamat datang di dashboard admin.</p>
+  </section>
+
+  <section id="perUser" class="hidden">
+  <h2>Presensi per User</h2>
+
+  <select id="selectUser" onchange="loadPresensiUser()">
+    <option value="">-- Pilih User --</option>
+  </select>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Tanggal</th>
+          <th>Masuk</th>
+          <th>Pulang</th>
+        </tr>
+      </thead>
+      <tbody id="presensiUserTable"></tbody>
+    </table>
+  </section>
+
+
+  <section id="rekap" class="hidden">
+  <h2>Rekap Absensi</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Total Hadir</th>
+          <th>Sudah Pulang</th>
+          <th>Belum Pulang</th>
+        </tr>
+      </thead>
+      <tbody id="rekapTable"></tbody>
+    </table>
+  </section>
+
+
+  <section id="users" class="hidden">
+  <h2>Kelola User</h2>
+
+  <!-- BUTTON TAMBAH -->
+  <button onclick="openForm()" style="margin-bottom:15px;">
+    ➕ Tambah User
+  </button>
+
+  <!-- FORM (AWALNYA HIDDEN) -->
+  <div id="userForm" class="hidden" style="margin-bottom:20px;">
+    <input type="email" id="newEmail" placeholder="Email user">
+
+    <div class="password-box">
+      <input type="password" id="newPassword" placeholder="Password">
+      <span class="toggle" onclick="toggleNewPassword()">
+        <svg id="eyeIconNew" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7z"/>
+          <circle cx="12" cy="12" r="2.5"/>
+        </svg>
+      </span>
+    </div>
+
+    <select id="newRole">
+      <option value="user">User</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <button onclick="tambahUser()">Simpan</button>
+    <button onclick="closeForm()" style="background:#aaa;">Batal</button>
+  </div>
+
+  <!-- TABEL USER -->
+  <table>
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody id="userTable"></tbody>
+  </table>
+</section>
+
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
